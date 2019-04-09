@@ -1,0 +1,89 @@
+## Requirements
+
+* A DNS domain name from a domain registrar such as [gandi](https://www.gandi.net) or [namecheap](https://www.namecheap.com/). You need be able to add and edit your own DNS records for your domain.
+* A Linux server instance from a hosting provider such as [Linode](https://www.linode.com/), [Amazon AWS](https://aws.amazon.com/ec2/), [Google Cloud](https://cloud.google.com/), [Microsoft Azure](https://azure.microsoft.com/en-us/) etc.
+
+
+## Setup
+
+Let's say that we want to retrieve the homepage of a tool listening on `localhost`, port 8080, of a victim desktop machine from domain "*dynamic.your.domain.*" You personally own/manage domain "*your.domain.*" You will mount attacks from a server with IP address "*ip.ad.dr.ss*". This server will run the Singularity DNS and HTTP servers.
+
+### On the DNS Registrar Web Management Interface
+
+Configure appropriate DNS records to delegate the management of a test subdomain ("*dynamic.your.domain.*") of a domain you own ("*your.domain.*") to the Singularity's DNS server that we will deploy shortly:
+
+* **A Name**: "rebinder", **IPv4**: "*ip.ad.dr.ss*"
+* **NS Name**: "dynamic", **Hostname**: "*rebinder.your.domain.*"
+
+This sample setup informs DNS clients, including browsers, that "*ip.ad.dr.ss*" answers queries for any subdomains under "*.dynamic.your.domain.*", e.g. "foo.dynamic.your.domain.". This also permits one to access the Singularity management console using the "*rebinder.your.domain*" DNS name with a web browser.
+
+
+### On the Attacker Host
+
+#### Install Golang
+Follow the instructions from the official [Go Programming Language web site](https://golang.org/doc/install).
+
+#### Obtain Singularity
+
+Open a terminal and type the following commands:
+
+```bash
+go get -v github.com/nccgroup/singularity
+go get -v github.com/gorilla/mux
+go get -v github.com/gorilla/websocket
+go get -v github.com/gorilla/securecookie
+````
+
+#### Compile 
+
+```bash
+$ cd ~/go/src/github.com/nccgroup/singularity/cmd/singularity-server
+$ go build
+````
+
+#### Deploy
+
+ * Deploy the "html" directory in let's say "~/singularity".
+ * Deploy the `singularity-server` binary in "~/singularity".
+
+ ```bash
+$ cd ~/
+$ mkdir -p singularity/html
+$ cp ~/go/src/github.com/nccgroup/singularity/cmd/singularity-server/singularity-server ~/singularity/
+$ cp ~/go/src/github.com/nccgroup/singularity/html/* ~/singularity/html/
+ ```
+
+#### Run
+ Start `singularity-server` with `sudo ./singularity-server --HTTPServerPort  8080`. This will use a DNS rebinding strategy based on the content of the DNS query by default e.g. `s-ip.ad.dr.ss-127.0.0.1-<random_number>-fs-e.dynamic.your.domain` will return first  "*ip.ad.dr.ss*", the attacker host IP address, then  "127.0.0.1" for subsequent queries for a limited period of time.
+
+Note: You will need to verify that other services do not listen on ports required by Singularity. 
+
+##### Minimum required ports:
+
+- UDP 53 (DNS)
+- TCP 8080 (configurable default port for the manager web interface)
+- The port where the vulnerable application is running (e.g. port 3000 for the
+  Ruby on Rails Web Console or port 9333 for VS Code Chrome DevTools)
+
+On Ubuntu 18.04 LTS, by default, `systemd-resolved` is listening on the localhost UDP port 53. This will prevent Singularity from starting.
+Disable `systemd-resolved` with this command: `sudo systemctl disable --now systemd-resolved.service`.
+Next, update the file `/etc/resolv.conf` to make sure it does not contain `nameserver 127.0.0.53` but something like `nameserver 8.8.8.8`.
+Replace `8.8.8.8` with the IP address of the DNS server of your choosing (e.g. nameserver 169.254.169.254 on [GCP](https://cloud.google.com/compute/docs/internal-dns)).
+
+
+#### Firewalls
+Singularity requires multiple ports exposed to the Internet (or at least to the
+network from which you access the tool via your browser).
+The minimum required ports are UDP 53 for DNS and the port where the
+Singularity manager web interface is running.
+The default port for the manager web interface is TCP port 8080.
+Additionally, Singularity requires that the payload is served from the same
+port where the vulnerable/exploited application is running on to not violate
+the [same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy).
+
+Minimum required ports are listed [above](#Minimum-required-ports).
+
+Please check with your hosting provider to configure allowed inbound ports:
+
+- [AWS: Authorizing Inbound Traffic for Your Linux Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/authorizing-access-to-an-instance.html) 
+- [GCP: Using Firewall Rules ](https://cloud.google.com/vpc/docs/using-firewalls)
