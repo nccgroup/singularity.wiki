@@ -89,7 +89,7 @@ Please check with your hosting provider to configure allowed inbound ports:
 - [GCP: Using Firewall Rules ](https://cloud.google.com/vpc/docs/using-firewalls)
 
 
-## Usage
+## Testing the Setup
 
 ### On the Victim Host
  * Deploy a local test service with `python -c 'import BaseHTTPServer as bhs, SimpleHTTPServer as shs; bhs.HTTPServer(("127.0.0.1", 8080), shs.SimpleHTTPRequestHandler).serve_forever()'` from a directory containing some test data files, on your client machine.
