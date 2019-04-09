@@ -87,3 +87,17 @@ Please check with your hosting provider to configure allowed inbound ports:
 
 - [AWS: Authorizing Inbound Traffic for Your Linux Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/authorizing-access-to-an-instance.html) 
 - [GCP: Using Firewall Rules ](https://cloud.google.com/vpc/docs/using-firewalls)
+
+
+## Usage
+
+### On the Victim Host
+ * Deploy a local test service with `python -c 'import BaseHTTPServer as bhs, SimpleHTTPServer as shs; bhs.HTTPServer(("127.0.0.1", 8080), shs.SimpleHTTPRequestHandler).serve_forever()'` from a directory containing some test data files, on your client machine.
+ * Browse to "http://rebinder.your.domain:8080/manager.html".
+ * Ensure that the following fields contain the correct information: 
+   * "Attack Host Domain" e.g. "*dynamic.your.domain*"
+   * "Attack Host" e.g. "*ip.ad.dr.ss*"
+   * "Target Port" e.g. 8080
+   * "Attack Payload", "payload-simple-fetch-get.html".
+ * Click on "Start Attack".
+ * The content of your victim host directory should be displayed within a few seconds/minutes in an alert box.
