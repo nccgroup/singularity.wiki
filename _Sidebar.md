@@ -14,7 +14,7 @@
 - DNS Rebinding
   - [How Do DNS Rebinding Attacks Work?](https://github.com/nccgroup/singularity/wiki/How-Do-DNS-Rebinding-Attacks-Work%3F)
   - [Preventing DNS Rebinding Attacks](https://github.com/nccgroup/singularity/wiki/Preventing-DNS-Rebinding-Attacks)
-  - [Verifying Vulnerable Services](https://github.com/nccgroup/singularity/wiki/Verifying-Vulnerable-Services)
+  - [Testing for Vulnerable Services](https://github.com/nccgroup/singularity/wiki/Testing-for-Vulnerable-Services)
 
 
 
