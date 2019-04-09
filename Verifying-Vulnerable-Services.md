@@ -12,7 +12,7 @@ Verifying if the vulnerable service accepts arbitrary Host headers can be verifi
 
     curl --header 'Host: <arbitrary-hostname>' http://<vulnerable-service>:8080
 
-If the vulnerable service is listening on port 8080 of the localhost and we use the rebind.it domain as the attacker domain results in the following command:
+If the vulnerable service is listening on port 8080 of the loopback interface and we use the rebind.it domain as the attacker domain, then the following command can be employed to test for the vulnerability:
 
     curl --header 'Host: rebind.it' 127.0.0.1:8080
 
