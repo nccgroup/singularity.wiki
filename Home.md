@@ -1,4 +1,11 @@
-![Singularity Manager Screenshot](https://raw.githubusercontent.com/nccgroup/singularity/master/screenshots/home.png)
+## Where do I start?
+
+Please use the wiki pages listed on the right side.
+Here are a few pointers:
+
+- What are [DNS Rebinding Attacks](How-Do-DNS-Rebinding-Attacks-Work%3F)?
+- [Setup Singularity](Setup-and-Installation)
+- Description of existing [Payloads](Payloads) and how to write your own
 
 ## What is Singularity of Origin?
 
