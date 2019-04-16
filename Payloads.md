@@ -39,9 +39,9 @@ Singularity supports the following attack payloads:
 
 ### Creating Your Own Payloads
 
-Creating your own payloads is as simple as copying the sample payload HTML file
-(`payload-simple-fetch-get.html`) and modify it according to your needs.
+Creating your own payloads is as simple as copying the sample payload JS file
+(`simple-fetch-get.js`) and modify it according to your needs.
 The sample payload makes a single GET request and displays the response.
-Start with copying the content of this file to a new `.html` file and add its name
+Start with copying the content of this file to a new `.js` file and add its name
 to the `attackPayloads` list in the `manager-config.json` file.
-Then modify the new HTML file to change the request URL for example.
+Then modify the new JS file to change the request URL for example.
