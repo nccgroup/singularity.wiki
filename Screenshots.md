@@ -1,13 +1,10 @@
-## Singularity Manager Interface
+### Singularity Manager Interface
+![Singularity Manager Interface](./screenshots/rails-rce-auto.png)
 
-![Singularity Manager Interface](https://raw.githubusercontent.com/nccgroup/singularity/master/screenshots/home.png)
+### Hook and Control a Vulnerable Application on Localhost
+![Fetch an application home page](./screenshots/hookandcontrol.png)
 
-***
-
-## Fetch a Vulnerable Application Home Page on Localhost
-
-![Fetch an application home page](https://raw.githubusercontent.com/nccgroup/singularity/master/screenshots/payload-fetch-home.png)
-
-***
+### Automate the Scan and Compromise of All Vulnerables Applications
+![Fetch an application home page](./screenshots/autoattack.png)
 
 ## Port Scanner
