@@ -1,4 +1,9 @@
-DNS rebinding attacks can be prevented by validating the "Host" HTTP header on
+Use TLS on all services including localhost.
+
+For services exposed on the network (and for any services in general),
+authentication should be required to prevent unauthorized access.
+
+DNS rebinding attacks can also be prevented by validating the "Host" HTTP header on
 the server-side to only allow a set of whitelisted values.  For services
 listening on the loopback interface, this set of whitelisted host values should
 only contain localhost and all reserved numeric addresses for the loopback
@@ -12,9 +17,6 @@ header contains anything else, then the request should be denied.
 Depending on the application deployment model, you may have to whitelist other or
 additional addresses such as 127.0.0.2, another reserved numeric address for the
 loopback interface.
-
-For services exposed on the network (and for any services in general),
-authentication should be required to prevent unauthorized access.
 
 Filtering DNS responses containing private, link-local or loopback addresses,
 both for IPv4 and IPv6, should not be relied upon as a primary defense mechanism
