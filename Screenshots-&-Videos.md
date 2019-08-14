@@ -7,8 +7,8 @@
 ### Automate the Scan and Compromise of All Vulnerables Applications
 ![Fetch an application home page](https://raw.githubusercontent.com/nccgroup/singularity/master/screenshots/autoattack.png)
 
-### iOS Demo: DNS rebinding in 5 s (cache flooding)
-This shows DNS Rebinding on an iPad in 5 seconds.
+### iOS Demo: DNS rebinding in 5 seconds (cache flooding)
+This shows DNS Rebinding performed on an iPad in 5 seconds.
 
 The rebinding strategy is "[First then second](https://github.com/nccgroup/singularity/wiki/Using-Singularity)" using an interval of 1 second and cache flooding enabled.
 
