@@ -1,7 +1,7 @@
 - [Home](https://github.com/nccgroup/singularity/wiki)
 - Getting Started
   - [Features](https://github.com/nccgroup/singularity/wiki/Features)
-  - [Screenshots](https://github.com/nccgroup/singularity/wiki/Screenshots)
+  - [Screenshots & Videos](https://github.com/nccgroup/singularity/wiki/Screenshots-&-Videos)
   - [Browser Support](https://github.com/nccgroup/singularity/wiki/Browser-Support)
   - [Setup and Installation](https://github.com/nccgroup/singularity/wiki/Setup-and-Installation)
 - How to Use 
