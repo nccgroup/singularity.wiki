@@ -20,4 +20,4 @@ If the server returns the expected result (e.g. the regular web page) then the s
 If the server returns an error message (e.g. 404 or similar), the server has most likely protections implemented which prevent DNS rebinding attacks.
 
 **Note**: The server may only return non-sensitive data when the Host header contains unexpected values.
-Make sure that the server actually returns the desired content (e.g. http://<vulnerable-service>:8080/showPassword) before trying to exploit it.
+Make sure that the server actually returns the desired content (e.g. http://\<vulnerable-service\>:8080/showPassword) before trying to exploit it.
