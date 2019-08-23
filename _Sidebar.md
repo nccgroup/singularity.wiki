@@ -8,6 +8,7 @@
   - [Using Singularity](https://github.com/nccgroup/singularity/wiki/Using-Singularity)
   - [Payloads](https://github.com/nccgroup/singularity/wiki/Payloads)
   - [Speed](https://github.com/nccgroup/singularity/wiki/Speed)
+  - [Protection Bypasses](https://github.com/nccgroup/singularity/wiki/Protection-Bypasses)
   - [Attack Automation](https://github.com/nccgroup/singularity/wiki/Attack-Automation)
   - [Advanced Techniques](https://github.com/nccgroup/singularity/wiki/Advanced-Techniques)
   - [Useful Notes and Other Loose Ends](https://github.com/nccgroup/singularity/wiki/Useful-Notes-and-Other-Loose-Ends)
