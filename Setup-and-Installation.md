@@ -17,6 +17,8 @@ Configure appropriate DNS records to delegate the management of a test subdomain
 
 This sample setup informs DNS clients, including browsers, that "*ip.ad.dr.ss*" answers queries for any subdomains under "*.dynamic.your.domain.*", e.g. "foo.dynamic.your.domain.". This also permits one to access the Singularity management console using the "*rebinder.your.domain*" DNS name with a web browser.
 
+If you would like to use the **Hook and Control** attack payload, you also need to setup a wildcard DNS record for your domain e.g. **A Name**: "*", **IPv4**: "*ip.ad.dr.ss*".
+
 
 ### On the Attacker Host
 
