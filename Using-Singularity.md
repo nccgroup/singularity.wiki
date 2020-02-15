@@ -35,8 +35,8 @@ Launch the Singularity binary, (`singularity-server`), with the `-h` parameter t
 - `-dangerousAllowDynamicHTTPServers`
   Specify if any target can dynamically request Singularity to allocate an HTTP
   Server on a new port.
-  This feature may be *dangerous* as it allows opening new ports via the
-  unauthenticated web interface.
+  This convenience feature may be *dangerous* as it allows opening new ports via the
+  unauthenticated web interface. See `-enableLinuxTProxySupport` for an alternative.
 - `-responseReboundIPAddrtimeOut int` : 
   Specify a delay in seconds for which we will keep responding with Rebound IP
   Address after the last query.
