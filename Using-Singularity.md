@@ -45,6 +45,7 @@ Launch the Singularity binary, (`singularity-server`), with the `-h` parameter t
 -  `-httpProxyServerPort int` :
   Specify the attacker HTTP Proxy Server port that permits to browse hijacked client services.
   The default is 3129.
+- `enableLinuxTProxySupport` : Specify whether to enable Linux TProxy support or not. Useful to listen on many ports with an appropriate `iptables` configuration. The default is None. 
 
 ### Manager UI
 The manager web interface is where you configure and launch the DNS rebinding
