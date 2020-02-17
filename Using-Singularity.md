@@ -13,7 +13,7 @@ Valid DNS rebinding strategy (`"rebindingStrategy"` setting) configuration file 
 * `"rr"`: "Round robin (IPS/filters evasion)"
 * `"rd"`: "Random (IPS/filters evasion)".
 
-These DNS rebinding strategies are explained in a later section.
+These DNS rebinding strategies are explained in the [Manager UI](#manager-ui) section below.
 
 You need to edit this file if you add your own payloads.
 You do not need to edit the configuration file if you want to use existing
