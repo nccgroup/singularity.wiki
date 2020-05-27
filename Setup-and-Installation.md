@@ -53,7 +53,7 @@ $ go build
 $ cd ~/
 $ mkdir -p singularity/html
 $ cp ~/go/src/github.com/nccgroup/singularity/cmd/singularity-server/singularity-server ~/singularity/
-$ cp ~/go/src/github.com/nccgroup/singularity/html/* ~/singularity/html/
+$ cp -r ~/go/src/github.com/nccgroup/singularity/html/* ~/singularity/html/
  ```
 
 #### Run
