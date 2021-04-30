@@ -2,7 +2,7 @@
 
 * A DNS domain name from a domain registrar such as [gandi](https://www.gandi.net) or [namecheap](https://www.namecheap.com/). You need be able to add and edit your own DNS records for your domain.
 * A Linux server instance from a hosting provider such as [Linode](https://www.linode.com/), [Amazon AWS](https://aws.amazon.com/ec2/), [Google Cloud](https://cloud.google.com/), [Microsoft Azure](https://azure.microsoft.com/en-us/) etc.
-* Golang version 1.11 or newer
+* Golang version 1.16 or newer (while the code should compile with 1.11+, the following installation instruction are for 1.16+)
 
 
 ## Setup
@@ -31,16 +31,13 @@ Follow the instructions from the official [Go Programming Language web site](htt
 Open a terminal and type the following commands:
 
 ```bash
-go get -v github.com/nccgroup/singularity
-go get -v github.com/gorilla/mux
-go get -v github.com/gorilla/websocket
-go get -v github.com/gorilla/securecookie
+git clone https://github.com/nccgroup/singularity
 ````
 
 #### Compile 
 
 ```bash
-$ cd ~/go/src/github.com/nccgroup/singularity/cmd/singularity-server
+$ cd singularity/cmd/singularity-server
 $ go build
 ````
 
@@ -49,12 +46,11 @@ $ go build
  * Deploy the "html" directory in let's say "~/singularity".
  * Deploy the `singularity-server` binary in "~/singularity".
 
- ```bash
-$ cd ~/
-$ mkdir -p singularity/html
-$ cp ~/go/src/github.com/nccgroup/singularity/cmd/singularity-server/singularity-server ~/singularity/
-$ cp -r ~/go/src/github.com/nccgroup/singularity/html/* ~/singularity/html/
- ```
+```bash
+$ mkdir -p ~/singularity/html
+$ cp singularity-server ~/singularity/
+$ cp -r ../../html/* ~/singularity/html/
+```
 
 #### Run
  Start `singularity-server` with `sudo ./singularity-server --HTTPServerPort  8080`. This will use a DNS rebinding strategy based on the content of the DNS query by default e.g. `s-ip.ad.dr.ss-127.0.0.1-<random_number>-fs-e.dynamic.your.domain` will return first  "*ip.ad.dr.ss*", the attacker host IP address, then  "127.0.0.1" for subsequent queries for a limited period of time.
