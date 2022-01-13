@@ -1,6 +1,6 @@
 **Note**: This was the announcement blog published on **17 August 2018**.
 
-# [announcement blog post] Singularity of Origin: A DNS Rebinding Attack Framework
+# Singularity of Origin: A DNS Rebinding Attack Framework
 
 Singularity of Origin is a robust and easy-to-use tool to perform DNS rebinding attacks. It consists of a DNS and a web server, a web interface to configure and launch an attack, and sample attack payloads.
  
