@@ -2,7 +2,7 @@
 
 * A DNS domain name from a domain registrar such as [gandi](https://www.gandi.net) or [namecheap](https://www.namecheap.com/). You need be able to add and edit your own DNS records for your domain.
 * A Linux server instance from a hosting provider such as [Linode](https://www.linode.com/), [Amazon AWS](https://aws.amazon.com/ec2/), [Google Cloud](https://cloud.google.com/), [Microsoft Azure](https://azure.microsoft.com/en-us/) etc.
-* Golang version 1.16 or newer (while the code should compile with 1.11+, the following installation instruction are for 1.16+)
+* Golang version 1.20 or newer
 
 
 ## Setup
