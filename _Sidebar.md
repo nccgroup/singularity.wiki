@@ -12,6 +12,7 @@
   - [How to Create Manual DNS Requests to Singularity?](https://github.com/nccgroup/singularity/wiki/How-to-Create-Manual-DNS-Requests-to-Singularity%3F)
   - [Attack Automation](https://github.com/nccgroup/singularity/wiki/Attack-Automation)
   - [Advanced Techniques](https://github.com/nccgroup/singularity/wiki/Advanced-Techniques)
+  - [Common Issues](https://github.com/nccgroup/singularity/wiki/Common-Issues)
   - [Useful Notes and Other Loose Ends](https://github.com/nccgroup/singularity/wiki/Useful-Notes-and-Other-Loose-Ends)
   - [Contributing](https://github.com/nccgroup/singularity/wiki/Contributing)
   - [Credits](https://github.com/nccgroup/singularity/wiki/Credits)
