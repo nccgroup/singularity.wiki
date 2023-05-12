@@ -1,4 +1,4 @@
-**Note**: This was the announcement blog published on **17 August 2018**.
+**Note**: This was the announcement blog post published on **17 August 2018**.
 
 # Singularity of Origin: A DNS Rebinding Attack Framework
 
