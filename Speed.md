@@ -32,7 +32,7 @@ This technique allows us to improve the speed down to 3 seconds when the followi
 - The target IP address is 127.0.0.1 on Windows using IE, Chrome, or Firefox
 - The target IP address is 0.0.0.0 on Linux and macOS using Firefox, Chrome (Chromium on Linux), or Safari (macOS)
 
-This technique can also be used against targets listening on private IP addresses (on an internal network for example) but does not work as reliable as against targets listening on the localhost.
+This technique can also be used against targets listening on private IP addresses (on an internal network for example) but does not work as reliably as against targets listening on the localhost.
 
 To summarize, we can use the multiple answers rebinding strategy to achieve DNS rebinding in 3 seconds for target services listening on the localhost.
 
