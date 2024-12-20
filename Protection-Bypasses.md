@@ -84,3 +84,10 @@ $ dig s-1.2.3.4-localhost-123-fs-e.d.rebind.it
 s-1.2.3.4-localhost-123-fs-e.d.rebind.it. 0 IN CNAME localhost.
 ```
 
+# Private Network Access (PNA)  / Local Network Access Bypasses 
+
+Try:
+
+- Try Singularity's `Inline Frame` instead of `Fetch API` attack method
+- target IP address 0.0.0.0
+- the target environment router’s public IP address ([Martian packet](https://en.wikipedia.org/wiki/Martian_packet).
