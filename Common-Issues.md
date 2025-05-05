@@ -1,6 +1,6 @@
 # Access to fetch at '..rebind.it/' from origin '..rebind.it' has been blocked by CORS policy
 
-You may see the following CORS error message in the browser console (example error message prior to *IPv6 support and additional PNA bypasses* pull request, [Commit 3c5ee9a](https://github.com/nccgroup/singularity/commit/3c5ee9a8813879fba3dae3bccb0a9e749aa5ca37)):
+You may see the following CORS error message in the browser console (example error message prior to the introduction of the *IPv6 support and additional PNA bypasses* pull request, [Commit 3c5ee9a](https://github.com/nccgroup/singularity/commit/3c5ee9a8813879fba3dae3bccb0a9e749aa5ca37)):
 
 ```
 Access to fetch at 'http://s-35.185.206.165-192.168.1.1-3211175580-fs-e.d.rebind.it/' from origin 'http://s-35.185.206.165-192.168.1.1-3211175580-fs-e.d.rebind.it' has been blocked by CORS policy: The request client is not a secure context and the resource is in more-private address space `private`.
