@@ -3,7 +3,30 @@
 Singularity of Origin comes with a custom DNS server to enable easy DNS rebinding.
 This is useful for manual testing or attack scenarios where the [Manager UI](https://github.com/nccgroup/singularity/wiki/Using-Singularity#manager-ui) does not provide enough flexibility.
 
-A DNS request has the following properties:
+
+## New Format
+
+A DNS request has the following properties since the introduction of the *IPv6 support and additional PNA bypasses* pull request, [Commit 3c5ee9a](https://github.com/nccgroup/singularity/commit/3c5ee9a8813879fba3dae3bccb0a9e749aa5ca37):
+
+```
+s-<AttackerHostSpec>-<TargetHostSpec>-<SessionID>-<RebindingStrategy>-e.<AttackerSubDomain>
+```
+
+- `s`: Start
+- `<AttackerHostSpec>`: Attacker host IP address, hexadecimal encoded e.g., 5055562d for 35.185.206.165)
+- `<TargetHostSpec>`: Target service IP address or name e.g., 7f000001 for 127.0.0.1, 26001406bc00005300000000b81e94ce for 2600:1406:bc00:53::b81e:94ce, localhost for "localhost", 00000000 for 0.0.0.0, 00000000000000000000ffffc0a80160 for IPv4 mapped IPv6 address ::ffff:192.168.1.96 (the last one can be inputted as::ffff:c0a8:0160 in Singularity Manager interface).
+- `<SessionID>`: Session identifier (e.g., 1195020453)
+- `<RebindingStrategy>`: [DNS Rebinding Strategy](https://github.com/nccgroup/singularity/wiki/Using-Singularity#manager-ui)
+  - 'fs': First then always second
+  - 'ma': Multiple answers
+  - 'rr': Round robin
+  - 'rd': Random
+- `e`: End
+- `AttackerSubDomain`: Attacker subdomain e.g., d.rebind.it
+
+## Old Format
+
+Prior to the *IPv6 support and additional PNA bypasses* pull request, [Commit 3c5ee9a](https://github.com/nccgroup/singularity/commit/3c5ee9a8813879fba3dae3bccb0a9e749aa5ca37), a request is as follows:
 
 ```
 s-<IPaddressAttacker>-<IPaddressTarget>-<SessionID>-<RebindingStrategy>-e.d.rebind.it
@@ -21,7 +44,11 @@ s-<IPaddressAttacker>-<IPaddressTarget>-<SessionID>-<RebindingStrategy>-e.d.rebi
 - `e`: End
 - `d.rebind.it`: Attacker subdomain
 
+
 ## Sample Requests
+
+> [!CAUTION]
+> These sample requests only work in Singularity prior to the introduction of the *IPv6 support and additional PNA bypasses* pull request, [Commit 3c5ee9a](https://github.com/nccgroup/singularity/commit/3c5ee9a8813879fba3dae3bccb0a9e749aa5ca37).
 
 Resolve to 35.185.206.165 in the first request and then always 127.0.0.1 starting with the second request (**first then second** rebinding strategy):
 

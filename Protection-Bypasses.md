@@ -22,7 +22,7 @@ This blocks RFC1918 addresses, 0.0.0.0/8, and 127.0.0.0/8.
 This does not block ‘localhost’.
 This setting is not enabled by default. 
 
-### 	Unbound
+###	Unbound
 
 [Unbound](https://nlnetlabs.nl/documentation/unbound/unbound.conf/) has a configuration parameter called `private-address` to configure specific internal IP address range to be blocked.
 This does not block 0.0.0.0, 127.0.0.1, and localhost.
@@ -30,21 +30,11 @@ No private addresses are enabled by default.
 
 ## DNS Rebinding Protection Bypass #1: 0.0.0.0
 
-We can use the IP address 0.0.0.0 to access the localhost (127.0.0.1) to bypass filters blocking DNS responses containing 127.0.0.1 or 127.0.0.0/8.
+We can use the IP address 0.0.0.0 to access the local host (127.0.0.1 or services bound to other interfaces) to bypass filters blocking DNS responses containing 127.0.0.1 or 127.0.0.0/8.
 
 According to Wikipedia, “0.0.0.0 is a non-routable meta-address used to designate an invalid, unknown or non-applicable target”.
 In fact, 0.0.0.0 works well on Linux and macOS to access the localhost.
 This bypasses protections that block DNS responses containing the IP address of 127.0.0.1.
-
-This is how we can use Singularity to rebind to the 0.0.0.0 IP address: 
-
-```
-$ dig s-1.2.3.4-0.0.0.0-474794-fs-e.d.rebind.it
-;; QUESTION SECTION:
-;s-1.2.3.4-0.0.0.0-474794-fs-e.d.rebind.it. IN A
-;; ANSWER SECTION:
-s-1.2.3.4-0.0.0.0-474794-fs-e.d.rebind.it. 0 IN A 0.0.0.0
-```
 
 Note: At some point Chrome removed support for 0.0.0.0 and then re-introduced it: [https://bugs.chromium.org/p/chromium/issues/detail?id=428046](https://bugs.chromium.org/p/chromium/issues/detail?id=428046)
 
@@ -57,15 +47,6 @@ Singularity can return a CNAME DNS record instead of an internal IP address (e.g
 This bypasses protections that block DNS responses containing private IP addresses.
 The local, internal DNS server will then resolve the CNAME.
 
-This is how we can use Singularity to rebind to a CNAME:
-
-```
-$ dig s-1.2.3.4-wiki.nccgroup.com-123-fs-e.d.rebind.it
-;; QUESTION SECTION:
-;s-1.2.3.4-wiki.nccgroup.com-123-fs-e.d.rebind.it. IN A
-;; ANSWER SECTION:
-s-1.2.3.4-wiki.nccgroup.com-123-fs-e.d.rebind.it. 9 IN CNAME wiki.nccgroup.com.
-```
 
 ## DNS Rebinding Protection Bypass #2a: localhost
 
@@ -74,15 +55,6 @@ We can use “localhost” as a DNS CNAME record to bypass filters blocking DNS 
 This was successfully tested on Firefox and Chrome on Linux and macOS.
 localhost is a hostname that means this computer.
 
-This is how we can use Singularity to rebind to the localhost CNAME:
-
-```
-$ dig s-1.2.3.4-localhost-123-fs-e.d.rebind.it
-;; QUESTION SECTION:
-;s-1.2.3.4-localhost-123-fs-e.d.rebind.it. IN        A
-;; ANSWER SECTION:
-s-1.2.3.4-localhost-123-fs-e.d.rebind.it. 0 IN CNAME localhost.
-```
 
 # Private Network Access (PNA)  / Local Network Access Bypasses 
 

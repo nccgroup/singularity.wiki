@@ -11,18 +11,6 @@ This usually takes about one minute.
 We can achieve DNS rebinding in just 3 seconds using the “multiple answers” rebinding strategy.
 The multiple answers DNS rebinding strategy returns two IP addresses in the DNS response: The IP address of the attacker (public IP address) and the IP address of the target service (e.g. private IP address or localhost).
 
-Example DNS request/response:
-
-```
-dig s-35.185.206.165-127.0.0.1-123-ma-e.d.rebind.it
-
-;; QUESTION SECTION:
-;s-35.185.206.165-127.0.0.1-123-ma-e.d.rebind.it. IN A
-
-;; ANSWER SECTION:
-s-35.185.206.165-127.0.0.1-123-ma-e.d.rebind.it. 0 IN A	35.185.206.165
-s-35.185.206.165-127.0.0.1-123-ma-e.d.rebind.it. 0 IN A	127.0.0.1
-```
 
 The browser chooses the public IP address over the private/localhost IP address and will make HTTP requests to the Singularity web interface to load the attack payload.
 Right after the victim made these request, Singularity will block the victim’s IP address using iptables firewall rules with TCP reset packages.

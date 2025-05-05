@@ -53,7 +53,7 @@ $ cp -r ../../html/* ~/singularity/html/
 ```
 
 #### Run
-Change to the newly created directory (e.g. `cd ~/singularity/`) and start `singularity-server` with `sudo ./singularity-server --HTTPServerPort  8080`. This will use a DNS rebinding strategy based on the content of the DNS query by default e.g. `s-ip.ad.dr.ss-127.0.0.1-<random_number>-fs-e.dynamic.your.domain` will return first  "*ip.ad.dr.ss*", the attacker host IP address, then  "127.0.0.1" for subsequent queries for a limited period of time.
+Change to the newly created directory (e.g. `cd ~/singularity/`) and start `singularity-server` with `sudo ./singularity-server --HTTPServerPort  8080`. This will use a DNS rebinding strategy based on the content of the DNS query by default e.g. `s-<AttackerHostSpec>-7f000001-<SessionID>-<RebindingStrategy>-e.<AttackerSubDomain>` will return first  "*AttackerHostSpec*", the attacker host IP address, then  "7f000001" hexadecimal encoding of "127.0.0.1" for subsequent queries for a limited period of time.
 
 Note: You will need to verify that other services do not listen on ports required by Singularity. 
 
