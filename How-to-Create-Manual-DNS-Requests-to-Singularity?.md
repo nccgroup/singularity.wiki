@@ -47,6 +47,42 @@ s-<IPaddressAttacker>-<IPaddressTarget>-<SessionID>-<RebindingStrategy>-e.d.rebi
 
 ## Sample Requests
 
+### New Format
+
+Resolve to 2600:1900:4040:c04a:: in the first request and then always :: starting with the second request (**first then second** rebinding strategy):
+
+```
+dig  -t aaaa +short s-260019004040c04a0000000000000000.00000000000000000000000000000000-1234567890-fs-e.d.rebind.it @d.rebind.it
+```
+
+Always return both IP addresses, 35.185.206.165 and 127.0.0.1 (**multiple answers** rebinding strategy):
+
+```
+dig  +short +additional s-23b9cea5.7f000001-1234567891-ma-e.d.rebind.it @d.rebind.it
+```
+
+Randomly alternate DNS responses between 35.185.206.165 and 127.0.0.1 (**random** rebinding strategy):
+
+```
+dig  +short  s-23b9cea5.7f000001-123456792-rr-e.d.rebind.it @d.rebind.it 
+```
+
+Resolve to 35.185.206.165 in the first request and then always return a **CNAME** pointing to localhost starting with the second request (**first then second** rebinding strategy):
+
+```
+dig  +short  s-23b9cea5.localhost-123456793-fs-e.d.rebind.it @d.rebind.it
+```
+
+To resolve to a CNAME that contains a dash (`-`) you have to double-encode the dash using `--` as Singularity uses the dash as a field delimiter.
+Resolve to 35.185.206.165 in the first request and then always return a **CNAME** pointing to test-host.example.com starting with the second request (**first then second** rebinding strategy):
+
+```
+dig  +short  s-23b9cea5.test--host.example.com-123456794-fs-e.d.rebind.it @d.rebind.it  
+```
+
+
+### Old Format
+
 > [!CAUTION]
 > These sample requests only work in Singularity prior to the introduction of the *IPv6 support and additional PNA bypasses* pull request, [Commit 3c5ee9a](https://github.com/nccgroup/singularity/commit/3c5ee9a8813879fba3dae3bccb0a9e749aa5ca37).
 
