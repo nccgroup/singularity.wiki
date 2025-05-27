@@ -6,7 +6,7 @@ This is useful for manual testing or attack scenarios where the [Manager UI](htt
 
 ## New Format
 
-A DNS request has the following properties since the introduction of the *IPv6 support and additional PNA bypasses* pull request, [Commit 3c5ee9a](https://github.com/nccgroup/singularity/commit/3c5ee9a8813879fba3dae3bccb0a9e749aa5ca37):
+A DNS request has the following properties since the introduction of the *IPv6 support and additional PNA bypasses* pull request, [commit 3c5ee9a](https://github.com/nccgroup/singularity/commit/3c5ee9a8813879fba3dae3bccb0a9e749aa5ca37):
 
 ```
 s-<AttackerHostSpec>.<TargetHostSpec>-<SessionID>-<RebindingStrategy>-e.<AttackerSubDomain>
@@ -26,7 +26,7 @@ s-<AttackerHostSpec>.<TargetHostSpec>-<SessionID>-<RebindingStrategy>-e.<Attacke
 
 ## Old Format
 
-Prior to the *IPv6 support and additional PNA bypasses* pull request, [Commit 3c5ee9a](https://github.com/nccgroup/singularity/commit/3c5ee9a8813879fba3dae3bccb0a9e749aa5ca37), a request is as follows:
+Prior to the *IPv6 support and additional PNA bypasses* pull request, [commit 3c5ee9a](https://github.com/nccgroup/singularity/commit/3c5ee9a8813879fba3dae3bccb0a9e749aa5ca37), a request is as follows:
 
 ```
 s-<IPaddressAttacker>-<IPaddressTarget>-<SessionID>-<RebindingStrategy>-e.d.rebind.it
@@ -84,7 +84,7 @@ dig  +short  s-23b9cea5.test--host.example.com-123456794-fs-e.d.rebind.it @d.reb
 ### Old Format
 
 > [!CAUTION]
-> These sample requests only work in Singularity prior to the introduction of the *IPv6 support and additional PNA bypasses* pull request, [Commit 3c5ee9a](https://github.com/nccgroup/singularity/commit/3c5ee9a8813879fba3dae3bccb0a9e749aa5ca37).
+> These sample requests only work in Singularity prior to the introduction of the *IPv6 support and additional PNA bypasses* pull request, [commit 3c5ee9a](https://github.com/nccgroup/singularity/commit/3c5ee9a8813879fba3dae3bccb0a9e749aa5ca37).
 
 Resolve to 35.185.206.165 in the first request and then always 127.0.0.1 starting with the second request (**first then second** rebinding strategy):
 
