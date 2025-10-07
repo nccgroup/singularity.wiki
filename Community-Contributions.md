@@ -1,0 +1,3 @@
+Here you’ll find community-maintained add-ons, install scripts, and integrations that live in external repositories. These resources aren’t part of the core project and may evolve independently; use at your discretion. To suggest an addition, file an issue with a short description, repo link, and maintenance status.
+
+* [nccgroup-singularity-quick-setup](https://github.com/JLLeitschuh/nccgroup-singularity-quick-setup): This script automates the setup process for Singularity of Origin DNS rebinding framework. It installs dependencies, compiles the server, configures DNS settings, and optionally creates a systemd service.
