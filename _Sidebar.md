@@ -14,6 +14,7 @@
   - [Advanced Techniques](https://github.com/nccgroup/singularity/wiki/Advanced-Techniques)
   - [Common Issues](https://github.com/nccgroup/singularity/wiki/Common-Issues)
   - [Useful Notes and Other Loose Ends](https://github.com/nccgroup/singularity/wiki/Useful-Notes-and-Other-Loose-Ends)
+  - [Community Contributions](https://github.com/nccgroup/singularity/wiki/Community-Contributions)
   - [Contributing](https://github.com/nccgroup/singularity/wiki/Contributing)
   - [Credits](https://github.com/nccgroup/singularity/wiki/Credits)
 - DNS Rebinding
